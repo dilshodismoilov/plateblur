@@ -1,0 +1,10 @@
+requests
+beautifulsoup4
+opencv-python
+numpy
+pandas
+matplotlib
+torch
+torchvision
+python-telegram-bot
+python-dotenv
