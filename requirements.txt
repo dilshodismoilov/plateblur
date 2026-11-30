@@ -8,3 +8,5 @@ torch
 torchvision
 python-telegram-bot
 python-dotenv
+opencv-python
+numpy

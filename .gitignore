@@ -17,3 +17,9 @@ models/*.pth
 
 # Secrets
 .env
+
+# Extra data folders (generated; share via Drive)
+data/label_batches/
+data/review_rejected/
+review/
+models/*.onnx

@@ -1,0 +1,4 @@
+seed=42 ratios=[0.7, 0.15, 0.15] total_images=745 total_groups=643
+train: 521 images (69.9%), 446 listings
+val: 112 images (15.0%), 101 listings
+test: 112 images (15.0%), 96 listings
