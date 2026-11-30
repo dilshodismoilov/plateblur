@@ -23,6 +23,7 @@ def main():
     lbls = {p.stem: p for p in sorted(Path(a.labels).glob("*.txt")) if p.name.lower() not in {"classes.txt", "labels.txt"}}
 
     errors, warnings = [], []
+    warned = set()
     n_boxes, boxes_per_img, empty = 0, {}, 0
     parsed = {}
     for stem, ip in imgs.items():
@@ -57,12 +58,12 @@ def main():
             if x - w / 2 < -1e-3 or x + w / 2 > 1 + 1e-3 or y - h / 2 < -1e-3 or y + h / 2 > 1 + 1e-3:
                 errors.append(f"{lp.name}:{ln}: box extends outside image")
             if w * W < 20 or h * H < 6:
-                warnings.append(f"{lp.name}:{ln}: very small box ({w*W:.0f}x{h*H:.0f}px)")
-            if h > w:
-                warnings.append(f"{lp.name}:{ln}: box taller than wide (suspicious for a plate)")
+                warnings.append(f"{lp.name}:{ln}: very small box ({w*W:.0f}x{h*H:.0f}px)"); warned.add(stem)
+            if h * H > w * W:  # compare in PIXELS (normalized w/h are relative to different sides)
+                warnings.append(f"{lp.name}:{ln}: box taller than wide in pixels ({w*W:.0f}x{h*H:.0f}px, suspicious for a plate)"); warned.add(stem)
             key = (round(x, 4), round(y, 4), round(w, 4), round(h, 4))
             if key in seen:
-                warnings.append(f"{lp.name}:{ln}: duplicate box")
+                warnings.append(f"{lp.name}:{ln}: duplicate box"); warned.add(stem)
             seen.add(key)
             rows.append((x, y, w, h))
         parsed[stem] = rows
@@ -78,14 +79,19 @@ def main():
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     labeled = [s for s, r in parsed.items() if r]
     random.Random(a.seed).shuffle(labeled)
-    for stem in labeled[: a.samples]:
+    def overlay(stem, dst, color):
         im = cv2.imread(str(imgs[stem])); H, W = im.shape[:2]
         for x, y, w, h in parsed[stem]:
             p1 = (int((x - w / 2) * W), int((y - h / 2) * H)); p2 = (int((x + w / 2) * W), int((y + h / 2) * H))
-            cv2.rectangle(im, p1, p2, (0, 255, 0), max(2, W // 300))
-        s = 1000 / max(H, W)
-        if s < 1: im = cv2.resize(im, None, fx=s, fy=s)
-        cv2.imwrite(str(out / f"{stem}.jpg"), im)
+            cv2.rectangle(im, p1, p2, color, max(2, W // 300))
+        sc = 1000 / max(H, W)
+        if sc < 1: im = cv2.resize(im, None, fx=sc, fy=sc)
+        cv2.imwrite(str(dst / f"{stem}.jpg"), im)
+    for stem in labeled[: a.samples]:
+        overlay(stem, out, (0, 255, 0))
+    wdir = out / "warned"; wdir.mkdir(parents=True, exist_ok=True)
+    for stem in sorted(warned):
+        if stem in parsed: overlay(stem, wdir, (0, 0, 255))
 
     dist = {}
     for c in boxes_per_img.values(): dist[c] = dist.get(c, 0) + 1
@@ -100,6 +106,7 @@ def main():
     Path(a.report).parent.mkdir(parents=True, exist_ok=True)
     Path(a.report).write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines[:9]))
+    print(f"Images with warnings (red boxes): {out / 'warned'}")
     print(f"\nFull report: {a.report}\nSample overlays (LOOK AT THEM): {out}")
     sys.exit(1 if errors else 0)
 
