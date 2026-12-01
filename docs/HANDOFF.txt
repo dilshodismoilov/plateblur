@@ -1,0 +1,15 @@
+CAR PHOTO COLLECTION - COMPLETED 2026-11-26
+
+745 clean RGB JPEG car photographs in data/raw/.
+Source: OLX.uz only, as agreed. Scraper supports OLX.uz and Avtoelon.uz.
+Requested final range: 700-800.
+Downloaded before cleaning: 5,803. Removed: 5,058. Kept: 745.
+Of the removals, 5,000 were automated and 58 followed visual review.
+All 745 retained images were screened using full-scene and plate-crop contact sheets.
+41 failed downloads and 73 pending URLs are separate from downloaded totals.
+
+See logs/collection_report.txt for removal reasons and source totals.
+See logs/manifest.csv for image provenance and logs/visual_review.jsonl for review decisions.
+See README.md for setup, collection, cleaning thresholds, and limitations.
+Validation: 6 automated tests passed; all 745 JPEGs passed integrity checks.
+Checksums of delivered images are in logs/images.sha256.

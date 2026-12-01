@@ -1,0 +1,45 @@
+CAR PHOTO COLLECTION LOG
+
+Updated (UTC): 2026-11-26T08:09:35.076178+00:00
+Target: 700
+Downloaded before cleaning: 5803
+Removed: 5058
+Kept after cleaning: 745
+Download failures (not included in before): 41
+Discovered but not processed: 73
+
+Removal reasons (first failing check):
+  plate_obscured_or_unreadable: 1025
+  no_plate_detected: 2106
+  no_car_detected: 1648
+  exact_duplicate: 39
+  blurry_image: 19
+  near_duplicate: 4
+  plate_outside_car: 119
+  manual_collage: 5
+  manual_plate_obscured: 3
+  manual_dealer_display_plate: 3
+  tiny_image: 33
+  manual_screenshot: 22
+  plate_too_small: 7
+  manual_commercial_truck_collage: 1
+  manual_commercial_truck: 1
+  manual_dark_screenshot: 2
+  manual_duplicate_screenshot: 1
+  manual_plate_cut_off: 1
+  manual_plate_blurry: 5
+  manual_blurry_image: 8
+  manual_near_duplicate: 2
+  manual_advert_graphic: 4
+
+Per source:
+  olx: {'downloaded': 5803, 'accepted': 745, 'removed': 5058}
+  avtoelon: {'downloaded': 0, 'accepted': 0, 'removed': 0}
+
+Automated car, plate and OCR visibility checks; see reviews for manual audit. OCR is not ground truth.
+
+Reconciliation: downloaded = removed + kept.
+Accepted images visually reviewed: 745
+Accepted images awaiting visual review: 0
+Requested final range: 700-800
+Within requested range: True
