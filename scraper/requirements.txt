@@ -1,0 +1,8 @@
+requests>=2.32,<3
+beautifulsoup4>=4.12,<5
+Pillow>=11,<14
+numpy>=2,<3
+opencv-python-headless>=4.10,<6
+onnxruntime>=1.20,<2
+ImageHash==4.3.2
+fast-plate-ocr==1.1.0
