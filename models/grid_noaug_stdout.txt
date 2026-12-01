@@ -1,0 +1,83 @@
+train 1563 images, val 112, device cuda
+grid_noaug: 1.57 M parameters
+ep   1  loss 1.6789  AP50 0.172  P 0.430  R 0.293  F1 0.349  mIoU 0.272  coverage 0.408  21s  * saved
+ep   2  loss 1.1401  AP50 0.525  P 0.794  R 0.431  F1 0.559  mIoU 0.317  coverage 0.345  19s  * saved
+ep   3  loss 0.9106  AP50 0.724  P 0.970  R 0.552  F1 0.703  mIoU 0.399  coverage 0.523  19s  * saved
+ep   4  loss 0.7879  AP50 0.869  P 1.000  R 0.414  F1 0.585  mIoU 0.310  coverage 0.361  19s  * saved
+ep   5  loss 0.6948  AP50 0.878  P 0.868  R 0.853  F1 0.861  mIoU 0.641  coverage 0.719  19s  * saved
+ep   6  loss 0.6164  AP50 0.839  P 0.902  R 0.793  F1 0.844  mIoU 0.600  coverage 0.792  19s
+ep   7  loss 0.5820  AP50 0.834  P 0.767  R 0.853  F1 0.808  mIoU 0.617  coverage 0.884  19s
+ep   8  loss 0.5467  AP50 0.912  P 0.972  R 0.888  F1 0.928  mIoU 0.652  coverage 0.806  19s  * saved
+ep   9  loss 0.5128  AP50 0.912  P 0.920  R 0.897  F1 0.908  mIoU 0.711  coverage 0.804  19s  * saved
+ep  10  loss 0.4713  AP50 0.935  P 0.938  R 0.905  F1 0.921  mIoU 0.688  coverage 0.831  19s  * saved
+ep  11  loss 0.4452  AP50 0.940  P 0.990  R 0.879  F1 0.932  mIoU 0.690  coverage 0.783  19s  * saved
+ep  12  loss 0.4209  AP50 0.907  P 0.937  R 0.897  F1 0.916  mIoU 0.712  coverage 0.881  20s
+ep  13  loss 0.4065  AP50 0.928  P 0.946  R 0.914  F1 0.930  mIoU 0.714  coverage 0.857  19s
+ep  14  loss 0.3968  AP50 0.914  P 0.936  R 0.879  F1 0.907  mIoU 0.701  coverage 0.826  19s
+ep  15  loss 0.3780  AP50 0.921  P 0.980  R 0.853  F1 0.912  mIoU 0.681  coverage 0.786  19s
+ep  16  loss 0.3488  AP50 0.924  P 0.972  R 0.905  F1 0.938  mIoU 0.722  coverage 0.802  19s
+ep  17  loss 0.3416  AP50 0.935  P 0.938  R 0.905  F1 0.921  mIoU 0.709  coverage 0.864  19s
+ep  18  loss 0.3320  AP50 0.931  P 0.971  R 0.871  F1 0.918  mIoU 0.696  coverage 0.808  19s
+ep  19  loss 0.3208  AP50 0.903  P 0.954  R 0.888  F1 0.920  mIoU 0.714  coverage 0.841  19s
+ep  20  loss 0.3026  AP50 0.937  P 0.972  R 0.914  F1 0.942  mIoU 0.742  coverage 0.833  19s
+ep  21  loss 0.2838  AP50 0.942  P 0.939  R 0.922  F1 0.930  mIoU 0.741  coverage 0.853  19s  * saved
+ep  22  loss 0.2836  AP50 0.917  P 0.938  R 0.914  F1 0.926  mIoU 0.714  coverage 0.890  19s
+ep  23  loss 0.2719  AP50 0.940  P 0.922  R 0.914  F1 0.918  mIoU 0.723  coverage 0.870  19s
+ep  24  loss 0.2529  AP50 0.915  P 0.912  R 0.897  F1 0.904  mIoU 0.713  coverage 0.859  19s
+ep  25  loss 0.2507  AP50 0.925  P 0.963  R 0.888  F1 0.924  mIoU 0.722  coverage 0.827  19s
+ep  26  loss 0.2407  AP50 0.925  P 0.964  R 0.914  F1 0.938  mIoU 0.729  coverage 0.841  19s
+ep  27  loss 0.2255  AP50 0.928  P 0.954  R 0.897  F1 0.924  mIoU 0.724  coverage 0.841  19s
+ep  28  loss 0.2438  AP50 0.928  P 0.883  R 0.914  F1 0.898  mIoU 0.700  coverage 0.894  19s
+ep  29  loss 0.2392  AP50 0.929  P 0.973  R 0.922  F1 0.947  mIoU 0.728  coverage 0.878  19s
+ep  30  loss 0.2331  AP50 0.922  P 0.946  R 0.914  F1 0.930  mIoU 0.710  coverage 0.864  19s
+ep  31  loss 0.2227  AP50 0.940  P 0.938  R 0.905  F1 0.921  mIoU 0.728  coverage 0.838  19s
+ep  32  loss 0.2004  AP50 0.932  P 0.947  R 0.922  F1 0.934  mIoU 0.726  coverage 0.874  19s
+ep  33  loss 0.1880  AP50 0.943  P 0.893  R 0.931  F1 0.911  mIoU 0.733  coverage 0.876  19s  * saved
+ep  34  loss 0.2043  AP50 0.928  P 0.990  R 0.897  F1 0.941  mIoU 0.735  coverage 0.809  18s
+ep  35  loss 0.1843  AP50 0.935  P 0.947  R 0.931  F1 0.939  mIoU 0.753  coverage 0.855  19s
+ep  36  loss 0.1783  AP50 0.925  P 0.955  R 0.905  F1 0.929  mIoU 0.746  coverage 0.835  19s
+ep  37  loss 0.1690  AP50 0.925  P 0.938  R 0.905  F1 0.921  mIoU 0.733  coverage 0.869  19s
+ep  38  loss 0.1626  AP50 0.933  P 0.921  R 0.905  F1 0.913  mIoU 0.698  coverage 0.869  19s
+ep  39  loss 0.1623  AP50 0.924  P 0.963  R 0.897  F1 0.929  mIoU 0.729  coverage 0.839  20s
+ep  40  loss 0.1511  AP50 0.931  P 0.929  R 0.905  F1 0.917  mIoU 0.738  coverage 0.847  19s
+ep  41  loss 0.1461  AP50 0.921  P 0.953  R 0.879  F1 0.915  mIoU 0.722  coverage 0.829  19s
+ep  42  loss 0.1423  AP50 0.926  P 0.922  R 0.914  F1 0.918  mIoU 0.758  coverage 0.849  19s
+ep  43  loss 0.1475  AP50 0.915  P 0.929  R 0.905  F1 0.917  mIoU 0.742  coverage 0.854  20s
+ep  44  loss 0.1363  AP50 0.931  P 0.905  R 0.905  F1 0.905  mIoU 0.722  coverage 0.865  20s
+ep  45  loss 0.1339  AP50 0.923  P 0.921  R 0.905  F1 0.913  mIoU 0.739  coverage 0.866  19s
+ep  46  loss 0.1337  AP50 0.936  P 0.922  R 0.922  F1 0.922  mIoU 0.733  coverage 0.882  19s
+ep  47  loss 0.1215  AP50 0.924  P 0.937  R 0.897  F1 0.916  mIoU 0.736  coverage 0.834  19s
+ep  48  loss 0.1198  AP50 0.943  P 0.981  R 0.914  F1 0.946  mIoU 0.726  coverage 0.866  19s
+ep  49  loss 0.1156  AP50 0.926  P 0.938  R 0.914  F1 0.926  mIoU 0.750  coverage 0.856  19s
+ep  50  loss 0.1109  AP50 0.926  P 0.955  R 0.914  F1 0.934  mIoU 0.744  coverage 0.864  19s
+ep  51  loss 0.1067  AP50 0.925  P 0.920  R 0.897  F1 0.908  mIoU 0.740  coverage 0.838  19s
+ep  52  loss 0.1003  AP50 0.934  P 0.922  R 0.914  F1 0.918  mIoU 0.752  coverage 0.870  19s
+ep  53  loss 0.0981  AP50 0.943  P 0.972  R 0.905  F1 0.938  mIoU 0.730  coverage 0.850  19s
+ep  54  loss 0.0949  AP50 0.925  P 0.913  R 0.905  F1 0.909  mIoU 0.738  coverage 0.860  19s
+ep  55  loss 0.0879  AP50 0.926  P 0.938  R 0.905  F1 0.921  mIoU 0.737  coverage 0.860  20s
+ep  56  loss 0.0855  AP50 0.926  P 0.921  R 0.905  F1 0.913  mIoU 0.737  coverage 0.855  19s
+ep  57  loss 0.0796  AP50 0.925  P 0.922  R 0.914  F1 0.918  mIoU 0.737  coverage 0.867  19s
+ep  58  loss 0.0811  AP50 0.935  P 0.946  R 0.905  F1 0.925  mIoU 0.736  coverage 0.848  20s
+ep  59  loss 0.0750  AP50 0.935  P 0.930  R 0.914  F1 0.922  mIoU 0.740  coverage 0.855  20s
+ep  60  loss 0.0716  AP50 0.926  P 0.929  R 0.905  F1 0.917  mIoU 0.740  coverage 0.855  19s
+ep  61  loss 0.0667  AP50 0.935  P 0.955  R 0.914  F1 0.934  mIoU 0.746  coverage 0.864  20s
+ep  62  loss 0.0642  AP50 0.943  P 0.973  R 0.922  F1 0.947  mIoU 0.741  coverage 0.862  20s  * saved
+ep  63  loss 0.0630  AP50 0.926  P 0.914  R 0.914  F1 0.914  mIoU 0.743  coverage 0.864  19s
+ep  64  loss 0.0593  AP50 0.936  P 0.914  R 0.914  F1 0.914  mIoU 0.742  coverage 0.858  19s
+ep  65  loss 0.0585  AP50 0.926  P 0.929  R 0.905  F1 0.917  mIoU 0.750  coverage 0.850  19s
+ep  66  loss 0.0548  AP50 0.936  P 0.938  R 0.914  F1 0.926  mIoU 0.738  coverage 0.856  19s
+ep  67  loss 0.0516  AP50 0.926  P 0.913  R 0.905  F1 0.909  mIoU 0.738  coverage 0.857  19s
+ep  68  loss 0.0492  AP50 0.927  P 0.946  R 0.905  F1 0.925  mIoU 0.737  coverage 0.857  19s
+ep  69  loss 0.0491  AP50 0.927  P 0.914  R 0.914  F1 0.914  mIoU 0.743  coverage 0.863  20s
+ep  70  loss 0.0463  AP50 0.926  P 0.938  R 0.905  F1 0.921  mIoU 0.741  coverage 0.855  19s
+ep  71  loss 0.0450  AP50 0.927  P 0.929  R 0.905  F1 0.917  mIoU 0.738  coverage 0.858  19s
+ep  72  loss 0.0446  AP50 0.927  P 0.922  R 0.914  F1 0.918  mIoU 0.746  coverage 0.864  19s
+ep  73  loss 0.0429  AP50 0.927  P 0.922  R 0.914  F1 0.918  mIoU 0.745  coverage 0.865  19s
+ep  74  loss 0.0418  AP50 0.927  P 0.930  R 0.914  F1 0.922  mIoU 0.744  coverage 0.865  19s
+ep  75  loss 0.0415  AP50 0.937  P 0.939  R 0.922  F1 0.930  mIoU 0.745  coverage 0.864  20s
+ep  76  loss 0.0402  AP50 0.927  P 0.938  R 0.905  F1 0.921  mIoU 0.740  coverage 0.856  19s
+ep  77  loss 0.0395  AP50 0.927  P 0.922  R 0.914  F1 0.918  mIoU 0.745  coverage 0.865  19s
+ep  78  loss 0.0392  AP50 0.927  P 0.921  R 0.905  F1 0.913  mIoU 0.739  coverage 0.856  19s
+ep  79  loss 0.0389  AP50 0.927  P 0.930  R 0.914  F1 0.922  mIoU 0.745  coverage 0.865  19s
+ep  80  loss 0.0395  AP50 0.927  P 0.930  R 0.914  F1 0.922  mIoU 0.746  coverage 0.863  18s
+best val AP50 0.9432

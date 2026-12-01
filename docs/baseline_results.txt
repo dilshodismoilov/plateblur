@@ -1,0 +1,4 @@
+val thr 0.1 AP50 0.273  P 0.708  R 0.293  F1 0.415  mIoU 0.229  coverage 0.363
+val thr 0.3 AP50 0.273  P 0.806  R 0.250  F1 0.382  mIoU 0.192  coverage 0.295
+test thr 0.1 AP50 0.399  P 0.810  R 0.412  F1 0.547  mIoU 0.313  coverage 0.461
+test thr 0.3 AP50 0.399  P 0.875  R 0.368  F1 0.519  mIoU 0.275  coverage 0.405
