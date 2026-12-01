@@ -1,0 +1,24 @@
+images: 745
+label files: 745
+images with >=1 plate: 745
+negative images (empty label): 0
+total boxes: 763
+boxes-per-image distribution: {1: 728, 2: 16, 3: 1}
+errors: 0
+warnings: 12
+
+ERRORS:
+
+WARNINGS:
+olx_06793e03191074169bd641da.txt:1: box taller than wide in pixels (92x95px, suspicious for a plate)
+olx_0f41bd1ac97bc57b4171e6a9.txt:1: box taller than wide in pixels (108x128px, suspicious for a plate)
+olx_28494c5c4db6fcc886df4607.txt:1: box taller than wide in pixels (114x116px, suspicious for a plate)
+olx_5398016254638db18c984468.txt:1: box taller than wide in pixels (57x68px, suspicious for a plate)
+olx_68ef1e9eba244c17ed174456.txt:1: box taller than wide in pixels (64x75px, suspicious for a plate)
+olx_8941a8a8413bd75ede455c74.txt:1: box taller than wide in pixels (93x97px, suspicious for a plate)
+olx_9706649e0762c35021e672c4.txt:1: box taller than wide in pixels (191x204px, suspicious for a plate)
+olx_9d6fc3c03641fbb0b5cd6fa3.txt:1: box taller than wide in pixels (168x176px, suspicious for a plate)
+olx_a88aa793cf81a9ed8415d8e8.txt:1: box taller than wide in pixels (104x111px, suspicious for a plate)
+olx_c67163925b31691641db64f6.txt:1: box taller than wide in pixels (53x59px, suspicious for a plate)
+olx_d7c672d8a624bacb0724cd25.txt:1: box taller than wide in pixels (142x186px, suspicious for a plate)
+olx_d9cf30509eed800bde731206.txt:1: box taller than wide in pixels (71x89px, suspicious for a plate)
