@@ -1,0 +1,9 @@
+# What the bot needs at runtime (the server and CI install only this).
+# CPU-only torch: the server has no GPU, and the CUDA build is ~2 GB larger.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+# numpy 2.4+ needs x86-64-v2 CPU instructions, which the VPS's virtual CPU lacks
+numpy<2.4
+opencv-python-headless
+python-telegram-bot>=21,<23
+python-dotenv

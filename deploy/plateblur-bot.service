@@ -1,0 +1,18 @@
+[Unit]
+Description=PlateBlur Telegram bot (license plate blurring)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=dismoilov
+WorkingDirectory=/home/dismoilov/plateblur
+ExecStart=/home/dismoilov/plateblur/.venv/bin/python -X utf8 bot/main.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+# one CPU on the server; more threads only slow torch down
+Environment=OMP_NUM_THREADS=1
+MemoryMax=900M
+
+[Install]
+WantedBy=multi-user.target
