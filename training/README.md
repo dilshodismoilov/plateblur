@@ -30,4 +30,4 @@ from predict import predict
 boxes = predict(cv2.imread("car.jpg"))
 ```
 
-Enlarge each box by about 10% before blurring, so the whole plate is covered. `models/*.pt` files are not in git, so share `best_model.pt` (6 MB) over Drive.
+Enlarge each box by about 10% before blurring, so the whole plate is covered. Only `models/best_model.pt` (6 MB) is in git; the other checkpoints stay local.

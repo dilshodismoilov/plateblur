@@ -11,9 +11,10 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
-# Model weights (share via Drive or GitHub Releases)
+# Model weights: only the final model is committed (6 MB), other checkpoints stay local
 models/*.pt
 models/*.pth
+!models/best_model.pt
 
 # Secrets
 .env
