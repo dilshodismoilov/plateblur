@@ -56,5 +56,7 @@ Everything not listed here was written by the team: the scraper and cleaning pip
 | fast-plate-ocr (MIT) | [ankandrew/fast-plate-ocr](https://github.com/ankandrew/fast-plate-ocr) | Data cleaning only: rejecting photos with unreadable plates. Plate text is not stored |
 | OLX scraper by Adnan Siddiqi (MIT, 2017) | `scraper/ORIGINAL_LICENSE` | Starting point for the scraper; replaced by our own collector |
 | YOLO grid detection, focal loss (Lin et al., 2017), GIoU (Rezatofighi et al., 2019), NMS | Research papers | Ideas for our grid detector. No code copied |
-| Claude (AI assistant) | Anthropic | Help writing the training code, labeling scripts and bot code. The team reviewed and ran all of it |
-| AI-assisted visual review | `docs/visual_review.jsonl` | Screening contact sheets of the kept photos (reviewer recorded as `assistant_visual_review`) |
+| Labeling scripts: OpenCV candidate detectors (`autolabel.py`, `charrow.py`) and a HOG + MLP classifier written from scratch in NumPy | Written with Claude (AI assistant) | Proposing the first plate boxes. No pretrained model or labeling website. All 745 photos were then reviewed by hand in our editor (`view_labels.py`) and 321 labels (43%) corrected |
+| Claude (AI assistant) | Anthropic | Help writing the training code and bot code. The team reviewed and ran all of it |
+| OpenAI Codex (AI assistant) | OpenAI | Help writing the scraper and data-cleaning code |
+| Visual review of the 745 kept photos | OpenAI Codex | Screening contact sheets of the kept photos (recorded as `assistant_visual_review` in `docs/visual_review.jsonl`) |
