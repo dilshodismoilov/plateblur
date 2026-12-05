@@ -29,9 +29,19 @@ def _load():
     _predict416 = make_predictor(model, ck["model"])
 
 
+def to_bgr(image):
+    """Accept grayscale and BGRA images as well as BGR."""
+    if image.ndim == 2:
+        return cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
+    if image.shape[2] == 4:
+        return cv2.cvtColor(image, cv2.COLOR_BGRA2BGR)
+    return image
+
+
 def predict(image, score_thr=0.5):
     if _predict416 is None:
         _load()
+    image = to_bgr(image)
     sq, s, px, py = letterbox(image)
     H, W = image.shape[:2]
     out = []
