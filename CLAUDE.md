@@ -17,6 +17,13 @@
 
 - Keep one kind of change per branch. If the work turns out to be a different type than the name says, rename the branch.
 
+## Commits and pull requests
+- Write commit messages and PR titles as `<type>(<scope>): <description>`, all lowercase, imperative, no final period, at most 72 characters.
+  - `type` is one of the branch types above: `feat`, `fix`, `refactor`, `docs`, `data`, `exp`, `chore`.
+  - `scope` is the folder or area changed: `bot`, `training`, `preprocessing`, `scraper`, `readme`, `rules`, `deps`.
+  - Examples: `feat(bot): blur plates in photos sent to the bot`, `fix(training): handle very thin images`, `docs(rules): add branch naming convention`.
+- Merge every PR with **Squash and merge**, so each PR becomes one commit on `main`. The squash commit title is the PR title, so the PR title must follow the format above.
+
 ## Code style
 - Write code that is easy to read: clear names, short functions, simple control flow.
 - Do not add unnecessary comments. Comment only what the code cannot say itself (a reason, a non-obvious constraint), never what a line does.
