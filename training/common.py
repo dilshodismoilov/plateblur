@@ -41,7 +41,7 @@ def letterbox(img, size=SIZE):
     """Same letterbox as preprocessing. Returns the square image, scale and padding."""
     h, w = img.shape[:2]
     s = size / max(h, w)
-    nw, nh = round(w * s), round(h * s)
+    nw, nh = max(1, round(w * s)), max(1, round(h * s))
     px, py = (size - nw) // 2, (size - nh) // 2
     canvas = np.full((size, size, 3), PAD, np.uint8)
     canvas[py:py + nh, px:px + nw] = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_AREA)

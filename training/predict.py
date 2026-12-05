@@ -31,7 +31,7 @@ def _load():
 
 def to_bgr(image):
     """Accept grayscale and BGRA images as well as BGR."""
-    if image.ndim == 2:
+    if image.ndim == 2 or image.shape[2] == 1:
         return cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
     if image.shape[2] == 4:
         return cv2.cvtColor(image, cv2.COLOR_BGRA2BGR)
