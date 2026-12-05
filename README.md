@@ -25,20 +25,36 @@ scraper/ ──> data/raw/ ──> preprocessing/ ──> data/processed/ ──
 
 ## How to run the demo
 
-Needs a Telegram bot token. The trained model `models/best_model.pt` is already in the repository.
+The trained model `models/best_model.pt` is already in the repository; it is only loaded, never retrained. No GPU is needed.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env          # Windows: copy .env.example .env; then put your bot token in .env
-python bot/main.py
-```
+1. Install:
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate        # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+2. Create a bot with [@BotFather](https://t.me/BotFather) in Telegram and copy its token.
+3. Copy `.env.example` to `.env` (Windows: `copy .env.example .env`) and set `TELEGRAM_BOT_TOKEN` to that token. Never commit `.env`.
+4. Run, from the repository root:
+   ```bash
+   python bot/main.py
+   ```
+5. Open the bot in Telegram and send a car photo. It replies with the plates blurred.
 
 ## Reused work
 
-List every reused dataset, library, code snippet or tool here.
+Everything not listed here was written by the team: the scraper and cleaning pipeline, preprocessing, both CNNs, training and evaluation code, and the bot. The final model was trained from scratch, with no pretrained weights.
 
 | What | Source | Used for |
 |---|---|---|
-| | | |
+| PyTorch | pytorch.org | Building and training our own models |
+| OpenCV, NumPy | opencv.org, numpy.org | Image processing, the OpenCV baseline, preprocessing, blurring |
+| python-telegram-bot, python-dotenv | PyPI | Telegram bot, reading the bot token |
+| Requests, Beautiful Soup, Pillow, ImageHash, ONNX Runtime | PyPI | Scraper: downloading, parsing pages, duplicate detection, running the cleaning models |
+| YOLOv10n car detector (AGPL-3.0) | [onnx-community/yolov10n](https://huggingface.co/onnx-community/yolov10n) | Data cleaning only: rejecting photos without a car |
+| YOLOv11 license-plate detector (AGPL-3.0) | [morsetechlab/yolov11-license-plate-detection](https://huggingface.co/morsetechlab/yolov11-license-plate-detection) | Data cleaning only: rejecting photos without a plate |
+| fast-plate-ocr (MIT) | [ankandrew/fast-plate-ocr](https://github.com/ankandrew/fast-plate-ocr) | Data cleaning only: rejecting photos with unreadable plates. Plate text is not stored |
+| OLX scraper by Adnan Siddiqi (MIT, 2017) | `scraper/ORIGINAL_LICENSE` | Starting point for the scraper; replaced by our own collector |
+| YOLO grid detection, focal loss (Lin et al., 2017), GIoU (Rezatofighi et al., 2019), NMS | Research papers | Ideas for our grid detector. No code copied |
+| Claude (AI assistant) | Anthropic | Help writing the training code, labeling scripts and bot code. The team reviewed and ran all of it |
+| AI-assisted visual review | `docs/visual_review.jsonl` | Screening contact sheets of the kept photos (reviewer recorded as `assistant_visual_review`) |
