@@ -25,13 +25,13 @@ scraper/ ──> data/raw/ ──> preprocessing/ ──> data/processed/ ──
 
 ## How to run the demo
 
-> To be finished by Member 4.
+Needs `models/best_model.pt` (shared over Drive, not in git) and a Telegram bot token.
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate        # Windows
+source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env        # then put your Telegram bot token in .env
+cp .env.example .env          # Windows: copy .env.example .env; then put your bot token in .env
 python bot/main.py
 ```
 

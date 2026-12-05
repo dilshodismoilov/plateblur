@@ -125,11 +125,11 @@ def loss_boxreg(out, batch_boxes):
 
 
 # ---------------------------------------------------------------- prediction
-@torch.no_grad()
 def make_predictor(model, kind, score_min=0.05, nms_thr=0.4):
     """Wrap a model as predict(img416) -> [(score, x1, y1, x2, y2), ...] for common.evaluate."""
     model.eval()
 
+    @torch.no_grad()
     def predict(img):
         out = model(to_tensor([img]))
         if kind == "boxreg":

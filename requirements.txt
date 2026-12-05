@@ -6,7 +6,5 @@ pandas
 matplotlib
 torch
 torchvision
-python-telegram-bot
+python-telegram-bot>=21
 python-dotenv
-opencv-python
-numpy
