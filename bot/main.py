@@ -21,7 +21,12 @@ sys.path.insert(0, str(ROOT / "training"))
 from blur import blur_plates  # noqa: E402
 from predict import MODEL_PATH, predict  # noqa: E402
 
-WELCOME = "Send me a car photo and I will blur its license plates."
+HELP = (
+    "Send me a photo of a car and I will send it back with the license plates blurred.\n\n"
+    "To keep the full quality, send the photo as a file. The bot does not save your photos."
+)
+NOT_A_PHOTO = "Please send a photo of a car."
+NOT_AN_IMAGE_FILE = "This file is not an image. Please send a photo of a car (JPEG or PNG)."
 MAX_DOWNLOAD_BYTES = 20 * 1024 * 1024  # Telegram Bot API download limit
 
 log = logging.getLogger(__name__)
@@ -47,7 +52,7 @@ def caption(plate_count):
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text(WELCOME)
+    await update.message.reply_text(HELP)
 
 
 async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -72,8 +77,12 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await message.reply_photo(result, caption=caption(plate_count))
 
 
+async def handle_non_image_file(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(NOT_AN_IMAGE_FILE)
+
+
 async def handle_other(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text(WELCOME)
+    await update.message.reply_text(NOT_A_PHOTO)
 
 
 async def handle_error(update: object, context: ContextTypes.DEFAULT_TYPE):
@@ -95,6 +104,7 @@ def main():
     app = Application.builder().token(token).build()
     app.add_handler(CommandHandler(["start", "help"], start, filters=new_messages))
     app.add_handler(MessageHandler(new_messages & (filters.PHOTO | filters.Document.IMAGE), handle_photo))
+    app.add_handler(MessageHandler(new_messages & filters.Document.ALL, handle_non_image_file))
     app.add_handler(MessageHandler(new_messages, handle_other))
     app.add_error_handler(handle_error)
     print("Bot is running. Press Ctrl+C to stop.")
