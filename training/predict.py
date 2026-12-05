@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 import cv2
+import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -27,6 +28,16 @@ def _load():
     model = build(ck["model"], ck["width"])
     model.load_state_dict(ck["state"])
     _predict416 = make_predictor(model, ck["model"])
+    _fall_back_if_onednn_unsupported()
+
+
+def _fall_back_if_onednn_unsupported():
+    """oneDNN, torch's fast CPU backend, needs SSE4.1; our VPS's virtual CPU lacks it."""
+    blank = np.zeros((416, 416, 3), np.uint8)
+    try:
+        _predict416(blank)
+    except RuntimeError:
+        torch.backends.mkldnn.enabled = False
 
 
 def to_bgr(image):
