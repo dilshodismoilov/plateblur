@@ -10,6 +10,6 @@ It loads the saved model and never retrains.
 
 ## Run
 
-1. Put `models/best_model.pt` in place (shared over Drive, not in git).
+1. Check that `models/best_model.pt` is there (it comes with the repository).
 2. Copy `.env.example` to `.env` and set `TELEGRAM_BOT_TOKEN` (get one from @BotFather).
 3. From the repository root: `python bot/main.py`

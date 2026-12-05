@@ -88,7 +88,7 @@ def main():
     if not token or token == "put-your-bot-token-here":
         sys.exit("Set TELEGRAM_BOT_TOKEN in .env (see .env.example).")
     if not MODEL_PATH.exists():
-        sys.exit(f"Model not found: {MODEL_PATH}. Get best_model.pt from the team Drive.")
+        sys.exit(f"Model not found: {MODEL_PATH}. Run git pull to get best_model.pt.")
 
     logging.basicConfig(format="%(asctime)s %(levelname)s %(message)s")
     new_messages = filters.UpdateType.MESSAGE

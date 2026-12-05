@@ -20,12 +20,12 @@ scraper/ ──> data/raw/ ──> preprocessing/ ──> data/processed/ ──
 | `training/` | Member 3 | Baseline, own CNN models, experiments |
 | `bot/` | Member 4 | Blurring and Telegram bot |
 | `data/` | — | Datasets (not in git; shared via Drive) |
-| `models/` | — | Saved model weights (not in git) |
+| `models/` | — | `best_model.pt`, the final model (in git, 6 MB); other checkpoints stay local |
 | `docs/` | — | Experiments log, collection log, report material |
 
 ## How to run the demo
 
-Needs `models/best_model.pt` (shared over Drive, not in git) and a Telegram bot token.
+Needs a Telegram bot token. The trained model `models/best_model.pt` is already in the repository.
 
 ```bash
 python -m venv .venv
