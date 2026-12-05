@@ -1,6 +1,8 @@
 """Blur license plates in an image, given boxes from training/predict.py."""
 import cv2
 
+MIN_KERNEL = 15
+
 
 def enlarge(box, width, height, margin=0.1):
     """Grow a box by `margin` of its size on each side, clipped to the image."""
@@ -23,7 +25,7 @@ def blur_plates(image, boxes, margin=0.1):
         x1, y1, x2, y2 = enlarge(box, width, height, margin)
         if x2 <= x1 or y2 <= y1:
             continue
-        kernel = max(x2 - x1, y2 - y1) // 2 | 1
+        kernel = max(MIN_KERNEL, max(x2 - x1, y2 - y1) // 2 | 1)
         region = result[y1:y2, x1:x2]
         result[y1:y2, x1:x2] = cv2.GaussianBlur(region, (kernel, kernel), 0)
     return result
