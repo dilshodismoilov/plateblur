@@ -16,7 +16,7 @@ They are one-off scripts, not a reusable tool. They read photos from `label_batc
 | 6 | `train_clf.py` | Trains a small MLP in NumPy on those features, using the good/bad marks from step 4 as targets. |
 | 7 | `select_boxes.py` | With 5-fold cross-validation, scores every candidate and keeps the best box(es) per photo. |
 | 8 | `zoom.py` | For photos with no box yet: searches 2× zoomed tiles for small plates. |
-| 9 | `manual_rough.py`, `snap.py` | For photos where both finders failed: a rough box read by eye from contact sheets (percent coordinates), then snapped to the nearest candidate that the classifier accepts. Two photos kept the rough box. |
+| 9 | `manual_rough.py`, `snap.py` | For photos where both finders failed: a rough box read by eye from contact sheets (percent coordinates), then snapped to the nearest candidate that the classifier accepts. Where snapping failed, the rough box was kept. |
 | 10 | — | Short one-off commands (not kept) wrote the chosen boxes to `labels/*.txt` in YOLO format. |
 | 11 | `view_labels.py` | Our editor for the hand review: step through every photo, then drag, resize, draw or delete boxes. It saves a backup of the original labels on first run. |
 
